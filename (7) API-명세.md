@@ -52,7 +52,7 @@ Content-Type: application/json
 GET /api/concert/{concert-id}/available-dates?page=1
 
 Content-Type: application/json
-QUEUE-TOKEN-ID: <queue-token-id>
+QUEUE-TOKEN: <queue-token-id>
 ```
 
 ### (2) Response Success - 정상 성공
@@ -113,7 +113,7 @@ Content-Type: application/json
 GET /api/concert/{concert-id}/{concert-date}/seats   (concert-date format : yyyy-MM-dd)
 
 Content-Type: application/json
-QUEUE-TOKEN-ID: <queue-token-id>
+QUEUE-TOKEN: <queue-token-id>
 ```
 
 ### (2) Response Success - 정상 성공
@@ -171,7 +171,7 @@ Content-Type: application/json
 POST /api/concert/seats/reservation
 
 Content-Type: application/json
-QUEUE-TOKEN-ID: <queue-token-id>
+QUEUE-TOKEN: <queue-token-id>
 
 {
    "token" : "token-uuid",
@@ -340,7 +340,7 @@ Content-Type: application/json
 POST /api/payments
 
 Content-Type: application/json
-QUEUE-TOKEN-ID: <queue-token-id>
+QUEUE-TOKEN: <queue-token-id>
 
 {
    "payment-key" : "payment-uuid"
