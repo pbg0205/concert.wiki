@@ -1,4 +1,4 @@
-## 물리 ERD_ver.241231
+## 물리 ERD_ver.20250105
 
 ```mermaid
 erDiagram
