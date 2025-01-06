@@ -86,7 +86,7 @@ erDiagram
         bigint modified_at
     }
 
-    QUEUE {
+    QUEUE_TOKEN {
         bigint id PK
         varchar(256) token_id
         bigint user_id
