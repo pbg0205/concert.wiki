@@ -88,7 +88,7 @@ erDiagram
 
     QUEUE_TOKEN {
         bigint id PK
-        varchar(256) token_id
+        binary(16) token_id
         bigint user_id
         varchar(50) status
         bigint expired_at 
