@@ -124,7 +124,7 @@ Content-Type: application/json
 ### (1) Request
 
 ```
-GET /api/concert/{concert-id}/{concert-date}/seats   (concert-date format : yyyy-MM-dd)
+GET /api/concert/{concert-schedule-id}/seats   (concert-date format : yyyy-MM-dd)
 
 Content-Type: application/json
 QUEUE-TOKEN: <queue-token-id>
