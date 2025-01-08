@@ -47,7 +47,7 @@ erDiagram
         bigint schedule_id
         bigint seat_number
         bigint price
-        varchar(50) status
+        varchar(20) status
         bigint created_at
         bigint modified_at
     }
