@@ -63,15 +63,29 @@ QUEUE-TOKEN: <queue-token-id>
 Content-Type: application/json
 
 {
-   "result" : "SUCCESS",
-   "data" : {
-      "available_dates" : [
-         "2025-01-01",
-         "2025-01-02",
-         "2025-01-03",
-         "2025-01-05"
-      ]
-   }
+  "result": "SUCCESS",
+  "data": [
+    {
+      "concertScheduleId": 1,
+      "availableDate": "2025-01-08"
+    },
+    {
+      "concertScheduleId": 2,
+      "availableDate": "2025-01-09"
+    },
+    {
+      "concertScheduleId": 3,
+      "availableDate": "2025-01-10"
+    },
+    {
+      "concertScheduleId": 4,
+      "availableDate": "2025-01-11"
+    },
+    {
+      "concertScheduleId": 5,
+      "availableDate": "2025-01-12"
+    }],
+  "error": null
 }
 ```
 
