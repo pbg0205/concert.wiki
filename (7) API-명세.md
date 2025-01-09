@@ -98,8 +98,8 @@ Content-Type: application/json
 
 {
    "result" : "ERROR"
-   "code" : "ERROR_QUEUE01"
-   "message" : "예약 대기 중인 사용자입니다."
+   "code" : "ERROR_TOKEN02"
+   "message" : "활성화 토큰이 아닙니다."
 }
 ```
 
@@ -138,14 +138,22 @@ QUEUE-TOKEN: <queue-token-id>
 Content-Type: application/json
 
 {
-
-   "result" : "SUCCESS",
-   "data" : {
-      "date" : "2025-01-01"
-      "available_seats" : [
-         1, 2, 10, 25, 30, 35
-      ]
-   }
+  "date": "2025-01-30",
+  "availableSeats": [
+    {
+      "id": 1,
+      "seatNumber": 1
+    },
+    {
+      "id": 2,
+      "seatNumber": 2
+    },
+    {
+      "id": 3,
+      "seatNumber": 3
+    }
+  ],
+  "error": null
 }
 ```
 
@@ -158,8 +166,8 @@ Content-Type: application/json
 
 {
    "result" : "ERROR"
-   "code" : "ERROR_QUEUE01"
-   "message" : "예약 대기 중인 사용자입니다."
+   "code" : "ERROR_TOKEN02"
+   "message" : "활성화 토큰이 아닙니다."
 }
 ```
 
@@ -222,7 +230,7 @@ Content-Type: application/json
 {
    "result" : "ERROR"
    "code" : "ERROR_QUEUE01"
-   "message" : "예약 대기 중인 사용자입니다."
+   "message" : "예약 대기 중인 사용자입니다."
 }
 ```
 
