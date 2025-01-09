@@ -8,7 +8,7 @@ POST /api/queue/token/issue
 Content-Type: application/json
 
 {
-   "userId" : "123"
+    "userId":"0194411f-8b49-7d07-8154-2db648d82990"
 }
 ```
 
@@ -20,11 +20,12 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "SUCCESS",
-   "data" : {
-      "token" : "token-uuid", // uuid
-      "waitingPosition" : 10
-   }
+  "result": "SUCCESS",
+  "data": {
+    "token": "01944127-f6ce-7130-9de8-1b39b67c24ce",
+    "position": 3
+  },
+  "error": null
 }
 ```
 
@@ -36,9 +37,13 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_USER01"
-   "message" : "사용자가 존재하지 않습니다"
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_USER04",
+      "message": "유저를 찾을 수 없습니다",
+      "data": null
+   }
 }
 ```
 
@@ -89,7 +94,7 @@ Content-Type: application/json
 }
 ```
 
-### (3) Response Fail - 예약 대기 사용자
+### (3) Response Fail - 토큰 미존재 사용자
 
 ```
 400 Bad Request
@@ -97,23 +102,13 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_TOKEN02"
-   "message" : "활성화 토큰이 아닙니다."
-}
-```
-
-### (4) Response Fail - 토큰 만료 사용자
-
-```
-400 Bad Request
-
-Content-Type: application/json
-
-{
-   "result" : "ERROR"
-   "code" : "ERROR_TOKEN01"
-   "message" : "토큰이 만료되었습니다. 토큰을 재발급 받아야 합니다."
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_TOKEN01",
+      "message": "토큰이 존재하지 않습니다.",
+      "data": null
+   }
 }
 ```
 
@@ -124,7 +119,7 @@ Content-Type: application/json
 ### (1) Request
 
 ```
-GET /api/concert/{concert-schedule-id}/seats   (concert-date format : yyyy-MM-dd)
+GET /api/concert/{concert-schedule-id}/seats?page=1
 
 Content-Type: application/json
 QUEUE-TOKEN: <queue-token-id>
@@ -407,19 +402,5 @@ Content-Type: application/json
    "result" : "ERROR"
    "code" : "ERROR_PAYMENT02"
    "message" : "결제를 위한 사용자 포인트가 부족합니다."
-}
-```
-
-### (5) Response Fail - 토큰 만료 사용자
-
-```
-400 Bad Request
-
-Content-Type: application/json
-
-{
-   "result" : "ERROR"
-   "code" : "ERROR_TOKEN01"
-   "message" : "토큰이 만료되었습니다. 토큰을 재발급 받아야 합니다."
 }
 ```
