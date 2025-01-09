@@ -212,8 +212,6 @@ Content-Type: application/json
    "data" : {
       "reservation-id" : "reservation-uuid",
       "payment-key" : "payment-uuid",
-      "date" : "2025-01-05"
-      "seat" : 40
    }
 }
 ```
