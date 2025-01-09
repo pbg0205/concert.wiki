@@ -196,9 +196,7 @@ Content-Type: application/json
 QUEUE-TOKEN: <queue-token-id>
 
 {
-   "token" : "token-uuid",
-   "date" : "2025-01-15",
-   "seat" : 40
+    "seatId" : 1
 }
 ```
 
