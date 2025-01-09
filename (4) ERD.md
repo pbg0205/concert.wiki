@@ -54,7 +54,7 @@ erDiagram
     
     RESERVATION {
         binary(16) id PK
-        varchar(50) status
+        varchar(20) status
         bigint user_id
         bigint seat_id
         bigint created_at
@@ -63,7 +63,7 @@ erDiagram
     
     RESERVATION_HISTORY {
         bigint id PK
-        varchar(50) status
+        varchar(20) status
         binary(16) reservation_id
         bigint created_at
         bigint modified_at
@@ -71,7 +71,7 @@ erDiagram
     
     PAYMENT {
         bigint id PK
-        varchar(50) status
+        varchar(20) status
         binary(16) alt_id
         bigint reservation_id
         bigint created_at
@@ -80,7 +80,7 @@ erDiagram
 
     PAYMENTS_HISTORY {
         bigint id PK
-        varchar(50) status
+        varchar(20) status
         bigint payment_id
         bigint created_at
         bigint modified_at
@@ -90,7 +90,7 @@ erDiagram
         bigint id PK
         binary(16) token_id
         bigint user_id
-        varchar(50) status
+        varchar(20) status
         bigint expired_at 
     }
 ```
