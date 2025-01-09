@@ -3,7 +3,7 @@
 ### 1. 실행 방법
 - 프로젝트 루트 디렉토리 기준
 ```bash
-# 1. docker compose 실행
+# 1. docker compose 실행 (또는 intellij 를 통한 docker-compose.yml 실행)
 docker-compose -f docker-compose.yml up
 
 # 2. gradle build
