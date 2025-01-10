@@ -1,4 +1,4 @@
-## 물리 ERD_ver.20250105
+## 물리 ERD_ver.20250110
 
 ```mermaid
 erDiagram
@@ -53,7 +53,8 @@ erDiagram
     }
     
     RESERVATION {
-        binary(16) id PK
+        bigint id PK
+        binary(16) alt_id
         varchar(20) status
         bigint user_id
         bigint seat_id
@@ -63,16 +64,16 @@ erDiagram
     
     RESERVATION_HISTORY {
         bigint id PK
+        bigint reservation_id
         varchar(20) status
-        binary(16) reservation_id
         bigint created_at
         bigint modified_at
     }
     
     PAYMENT {
         bigint id PK
-        varchar(20) status
         binary(16) alt_id
+        varchar(20) status
         bigint reservation_id
         bigint created_at
         bigint modified_at
@@ -80,8 +81,8 @@ erDiagram
 
     PAYMENTS_HISTORY {
         bigint id PK
-        varchar(20) status
         bigint payment_id
+        varchar(20) status
         bigint created_at
         bigint modified_at
     }
