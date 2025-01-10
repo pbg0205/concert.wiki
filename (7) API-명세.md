@@ -94,7 +94,26 @@ Content-Type: application/json
 }
 ```
 
-### (3) Response Fail - 토큰 미존재 사용자
+### (3) Response Fail - 콘서트가 없는 경우
+
+```
+400 Bad Request
+
+Content-Type: application/json
+
+{
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_CONCERT03",
+      "message": "콘서트를 조회할 수 없습니다.",
+      "data": null
+   }
+}
+```
+
+
+### (4) Response Fail - 토큰 미존재 사용자
 
 ```
 400 Bad Request
@@ -109,6 +128,20 @@ Content-Type: application/json
       "message": "토큰이 존재하지 않습니다.",
       "data": null
    }
+}
+```
+
+### (5) Response Fail - 유효하지 않은 토큰
+
+```
+{
+  "result": "ERROR",
+  "data": null,
+  "error": {
+    "code": "ERROR_TOKEN02",
+    "message": "활성화 토큰이 아닙니다.",
+    "data": null
+  }
 }
 ```
 
@@ -152,7 +185,7 @@ Content-Type: application/json
 }
 ```
 
-### (3) Response Fail - 예약 대기 사용자
+### (3) Response Fail - 콘서트 일정이 없는 경우
 
 ```
 400 Bad Request
@@ -160,13 +193,17 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_TOKEN02"
-   "message" : "활성화 토큰이 아닙니다."
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_CONCERT04",
+      "message": "콘서트 일정을 조회할 수 없습니다.",
+      "data": null
+   }
 }
 ```
 
-### (4) Response Fail - 토큰 만료 사용자
+### (4) Response Fail - 토큰 미존재 사용자
 
 ```
 400 Bad Request
@@ -174,9 +211,27 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_TOKEN01"
-   "message" : "토큰이 만료되었습니다. 토큰을 재발급 받아야 합니다."
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_TOKEN01",
+      "message": "토큰이 존재하지 않습니다.",
+      "data": null
+   }
+}
+```
+
+### (5) Response Fail - 유효하지 않은 토큰
+
+```
+{
+  "result": "ERROR",
+  "data": null,
+  "error": {
+    "code": "ERROR_TOKEN02",
+    "message": "활성화 토큰이 아닙니다.",
+    "data": null
+  }
 }
 ```
 
@@ -203,15 +258,34 @@ QUEUE-TOKEN: <queue-token-id>
 Content-Type: application/json
 
 {
-   "result" : "SUCCESS",
-   "data" : {
-      "reservation-id" : "reservation-uuid",
-      "payment-key" : "payment-uuid",
+   "result": "SUCCESS",
+   "data": {
+      "reservationId": "01944ab8-9243-709d-b15d-4bc69669f73b",
+      "paymentId": "01944ab8-cd15-76f9-8c3e-245a4507f471"
+   },
+   "error": null
+}
+```
+
+### (3) Response Fail - 콘서트 좌석이 없는 경우
+
+```
+400 Bad Request
+
+Content-Type: application/json
+
+{
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_CONCERT05",
+      "message": "콘서트 좌석을 조회할 수 없습니다.",
+      "data": null
    }
 }
 ```
 
-### (3) Response Fail - 예약 대기 사용자
+### (4) Response Fail - 콘서트 좌석이 점유된 경우
 
 ```
 400 Bad Request
@@ -219,13 +293,17 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_QUEUE01"
-   "message" : "예약 대기 중인 사용자입니다."
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_RESERVATION01",
+      "message": "해당 좌석은 점유되어 있습니다",
+      "data": null
+   }
 }
 ```
 
-### (4) Response Fail - 토큰 만료 사용자
+### (5) Response Fail - 토큰 미존재 사용자
 
 ```
 400 Bad Request
@@ -233,9 +311,27 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_TOKEN01"
-   "message" : "토큰이 만료되었습니다. 토큰을 재발급 받아야 합니다."
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_TOKEN01",
+      "message": "토큰이 존재하지 않습니다.",
+      "data": null
+   }
+}
+```
+
+### (6) Response Fail - 유효하지 않은 토큰
+
+```
+{
+  "result": "ERROR",
+  "data": null,
+  "error": {
+    "code": "ERROR_TOKEN02",
+    "message": "활성화 토큰이 아닙니다.",
+    "data": null
+  }
 }
 ```
 
@@ -269,21 +365,21 @@ Content-Type: application/json
 }
 ```
 
-### (3) Response Fail - 예약 대기 사용자
+### (3) Response Fail - 사용자가 없는 경우
 
 ```
 400 Bad Request
 
 Content-Type: application/json
 
-400 Bad Request
-
-Content-Type: application/json
-
 {
-   "result" : "ERROR"
-   "code" : "ERROR_USER01"
-   "message" : "사용자가 존재하지 않습니다"
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_USER04",
+      "message": "유저를 찾을 수 없습니다",
+      "data": null
+   }
 }
 ```
 
@@ -295,9 +391,13 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_POINT01"
-   "message" : "충전 포인트는 음수일 수 없습니다."
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_USER06",
+      "message": "충전 포인트는 음수일 수 없습니다.",
+      "data": null
+   }
 }
 ```
 
@@ -337,9 +437,13 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_USER01"
-   "message" : "사용자가 존재하지 않습니다"
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_USER04",
+      "message": "유저를 찾을 수 없습니다",
+      "data": null
+   }
 }
 ```
 
@@ -368,12 +472,11 @@ QUEUE-TOKEN: <queue-token-id>
 Content-Type: application/json
 
 {
-   "result" : "SUCCESS",
-   "data" : {
-      "seat" : 40,
-      "reservationId" : "reservation-id"
-      }   
-   }
+   "result": "SUCCESS",
+   "data": {
+      "reservationId": "01944c18-83d4-7969-b03e-4157c54a4249"
+   },
+   "error": null
 }
 ```
 
@@ -385,13 +488,17 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_PAYMENT01"
-   "message" : "켤제 키가 존재하지 않습니다"
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_PAYMENT01",
+      "message": "결제 키를 찾을 수 없습니다",
+      "data": null
+   }
 }
 ```
 
-### (4) Response Fail - 사용자 포인트 부족
+### (4) Response Fail - 예약 취소 상태에서 재요청
 
 ```
 400 Bad Request
@@ -399,8 +506,84 @@ Content-Type: application/json
 Content-Type: application/json
 
 {
-   "result" : "ERROR"
-   "code" : "ERROR_PAYMENT02"
-   "message" : "결제를 위한 사용자 포인트가 부족합니다."
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_RESERVATION02",
+      "message": "해당 예약은 취소 되었습니다.",
+      "data": null
+   }
+}
+```
+
+### (5) Response Fail - 예약 완료 상태에서 재요청
+
+```
+400 Bad Request
+
+Content-Type: application/json
+
+{
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_RESERVATION03",
+      "message": "해당 예약은 이미 예약 되었습니다.",
+      "data": null
+   }
+}
+```
+
+### (6) Response Fail - 결제 취소 상태에서 재요청
+
+```
+400 Bad Request
+
+Content-Type: application/json
+
+{
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_PAYMENT02",
+      "message": "결제가 취소된 상태 입니다.",
+      "data": null
+   }
+}
+```
+
+### (7) Response Fail - 결제 완료 상태에서 재요청
+
+```
+400 Bad Request
+
+Content-Type: application/json
+
+{
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_PAYMENT03",
+      "message": "결제가 이미 완료된 상태입니다.",
+      "data": null
+   }
+}
+```
+
+### (8) Response Fail - 사용자 포인트 부족
+
+```
+400 Bad Request
+
+Content-Type: application/json
+
+{
+   "result": "ERROR",
+   "data": null,
+   "error": {
+      "code": "ERROR_USER07",
+      "message": "유저 잔고가 부족합니다.",
+      "data": null
+   }
 }
 ```
