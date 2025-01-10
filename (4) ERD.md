@@ -6,9 +6,7 @@ erDiagram
     CONCERT ||--o{ CONCERT_SCHEDULE: has
     CONCERT_SCHEDULE ||--o{ CONCERT_SEAT: has
     RESERVATION|o--||CONCERT_SEAT: reserve
-    RESERVATION||--o{RESERVATION_HISTORY: history
     RESERVATION||--||PAYMENT: payment
-    PAYMENT||--o{ PAYMENTS_HISTORY: history
     
     USER {
         bigint id PK
@@ -62,27 +60,11 @@ erDiagram
         bigint modified_at
     }
     
-    RESERVATION_HISTORY {
-        bigint id PK
-        bigint reservation_id
-        varchar(20) status
-        bigint created_at
-        bigint modified_at
-    }
-    
     PAYMENT {
         bigint id PK
         binary(16) alt_id
         varchar(20) status
         bigint reservation_id
-        bigint created_at
-        bigint modified_at
-    }
-
-    PAYMENTS_HISTORY {
-        bigint id PK
-        bigint payment_id
-        varchar(20) status
         bigint created_at
         bigint modified_at
     }
